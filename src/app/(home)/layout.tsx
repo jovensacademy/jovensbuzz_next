@@ -7,6 +7,7 @@ import "aos/dist/aos.css";
 import "@/styles/original/style.css";
 // Contact form dropdowns, success modal and popup — used on every page that shows the enquiry form
 import "@/styles/original/additions.css";
+import { Snowfall } from "@/components/effects/Snowfall";
 import { SocialSidebar } from "@/components/home/SocialSidebar";
 import { siteConfig } from "@/lib/config";
 import { getSiteContent } from "@/lib/api/public";
@@ -62,6 +63,7 @@ export default async function HomeRootLayout({ children }: Readonly<{ children: 
           instagram={SOCIAL_URLS.social_instagram}
           phone={content.contact_phone || null}
         />
+        <Snowfall />
       </body>
     </html>
   );

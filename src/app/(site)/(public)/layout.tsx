@@ -1,3 +1,4 @@
+import { Snowfall } from "@/components/effects/Snowfall";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { getServices, getSiteContent } from "@/lib/api/public";
@@ -18,6 +19,7 @@ export default async function PublicLayout({ children }: { children: React.React
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd([organizationJsonLd(content), websiteJsonLd()]) }}
       />
+      <Snowfall />
     </>
   );
 }

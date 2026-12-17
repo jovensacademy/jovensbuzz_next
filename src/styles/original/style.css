@@ -117,7 +117,10 @@
   padding-inline: max(16px, calc(100.45 * var(--u)));
 }
 .site-header-main__brand { display: inline-flex; flex: none; }
-.site-header-main__logo { width: max(110px, calc(146 * var(--u))); height: auto; }
+.site-header-main__logo {
+   /* width: max(110px, calc(146 * var(--u)));  */
+      width: max(120px, calc(160 * var(--u))); 
+   height: auto; }
 .site-header-main__toggler {
   margin-left: auto;
   padding: 4px 10px;

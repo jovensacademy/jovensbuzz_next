@@ -1,4 +1,5 @@
 import { GoogleTagManager, GoogleTagManagerFallback } from "@/components/GoogleTagManager";
+import { Snowfall } from "@/components/effects/Snowfall";
 import type { Metadata } from "next";
 import { inter, sora } from "@/fonts";
 import { siteConfig } from "@/lib/config";
@@ -20,6 +21,7 @@ export default function GlobalNotFound() {
       <body>
         <GoogleTagManagerFallback />
         <NotFound />
+        <Snowfall />
       </body>
     </html>
   );

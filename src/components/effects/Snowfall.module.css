@@ -1,0 +1,97 @@
+/*
+ * Seasonal snowfall in three depth layers. Only transform, translate and opacity are animated, so
+ * it runs on the compositor and never triggers layout. To remove it after Christmas, delete
+ * <Snowfall /> from the layouts.
+ */
+.snow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh; /* on mobile this is the tallest viewport, so a collapsing URL bar leaves no gap */
+  overflow: hidden;
+  contain: strict;
+  pointer-events: none;
+  z-index: 1040; /* above the page and headers, below the contact/success modals (1050+) */
+}
+
+.flake {
+  position: absolute;
+  top: -40px; /* each fall starts and ends out of sight, so the loop never shows a reset */
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  opacity: var(--opacity);
+  will-change: transform, translate;
+  /* Negative delays start every flake mid-fall, so the screen is never empty */
+  animation:
+    fall var(--fall) linear var(--fall-delay) infinite,
+    sway var(--sway) cubic-bezier(0.37, 0, 0.63, 1) var(--sway-delay) infinite alternate;
+}
+
+/* Every style has a faint cool edge: without it white flakes vanish on the site's white sections */
+.round {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 3px rgba(62, 88, 130, 0.55);
+}
+
+.shape { display: block; width: 100%; height: 100%; overflow: visible; }
+.defs { position: absolute; }
+
+/* Out-of-focus distance. On the still child, not the moving flake, so it is drawn only once */
+.back .round,
+.back .shape { filter: blur(0.6px); }
+
+.edge,
+.ice { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.edge { stroke: rgb(62, 88, 130); opacity: 0.28; }
+.ice { stroke: #fff; }
+.edge.classic { stroke-width: 3.2; }
+.ice.classic { stroke-width: 1.6; }
+.edge.crystal { stroke-width: 2.1; }
+.ice.crystal { stroke-width: 1; }
+
+/* A brief, soft four-point glint */
+.glint {
+  position: absolute;
+  inset: -35%;
+  background:
+    radial-gradient(closest-side, rgba(255, 255, 255, 0.75), transparent 45%),
+    radial-gradient(50% 4% at center, #fff, transparent),
+    radial-gradient(4% 50% at center, #fff, transparent);
+  opacity: 0;
+  animation: glint var(--glint) ease-in-out var(--glint-delay) infinite;
+}
+
+/* Moving first, then turning, keeps the fall vertical while the flake spins around its centre */
+@keyframes fall {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(0, calc(100vh + 80px), 0) rotate(var(--turn)); }
+}
+
+@keyframes sway {
+  from { translate: calc(var(--drift) * -1) 0; }
+  to { translate: var(--drift) 0; }
+}
+
+@keyframes glint {
+  0%, 84%, 100% { opacity: 0; transform: scale(0.5); }
+  92% { opacity: 0.8; transform: scale(1); }
+}
+
+/* Fewer flakes on small screens */
+@media (max-width: 767.98px) {
+  .flake:nth-child(2n) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+}
+
+@media print {
+  .snow { display: none; }
+}

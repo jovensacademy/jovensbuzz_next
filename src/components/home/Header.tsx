@@ -24,7 +24,8 @@ export function Header({ current = "home", currentService }: { current?: SitePag
         <div className="container-fluid site-header-main__inner">
           <Link className="site-header-main__brand" href="/" aria-label="Jovens Buzz home">
             <img
-              src="/assets/images/logo-jovens-buzz.png"
+              // src="/assets/images/logo-jovens-buzz.png"
+                src="/assets/images/buzz_christmas_logo_new.png"
               alt="Buzz – Get Seen. Get Growing"
               width={146}
               height={55}
