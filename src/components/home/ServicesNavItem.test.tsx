@@ -1,5 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import type { NextConfig } from "next";
 import { describe, expect, it } from "vitest";
 import { SERVICE_PAGES } from "@/lib/service-pages";
 import { Header } from "./Header";
@@ -57,7 +58,9 @@ describe("Services dropdown and service pages data", () => {
   });
 
   it("old /services/<slug> URLs 301 to the new top-level URLs, for exactly the six services", async () => {
-    const { default: config } = await import("../../../next.config");
+    // Typed here, not inferred: some hosts swap next.config.ts for a wrapper without a default export
+    // type while building, and `next build` type-checks this file too
+    const { default: config } = (await import("../../../next.config")) as { default: NextConfig };
     const [rule, ...rest] = await config.redirects!();
     expect(rest).toHaveLength(0);
     expect(rule).toMatchObject({ destination: "/:slug", statusCode: 301 });
