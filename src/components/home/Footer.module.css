@@ -1,5 +1,5 @@
 /* Site footer — dark brown/black with a soft orange glow (matches the footer reference). */
-.footer {
+/* .footer {
   position: relative;
   overflow: hidden;
   padding: clamp(32px, 3.9vw, 60px) clamp(20px, 4.8vw, 72px) clamp(24px, 2.5vw, 40px) clamp(20px, 6.4vw, 96px);
@@ -7,6 +7,21 @@
     radial-gradient(70% 120% at 100% 100%, rgba(150, 70, 12, 0.55) 0%, rgba(150, 70, 12, 0) 60%),
     radial-gradient(45% 70% at 85% 0%, rgba(110, 50, 10, 0.18) 0%, rgba(110, 50, 10, 0) 70%),
     #0b0604;
+  color: #f4efeb;
+  font-family: var(--font-sora), "Sora", system-ui, sans-serif;
+} */
+
+.footer {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(32px, 3.9vw, 60px)
+           clamp(20px, 4.8vw, 72px)
+           clamp(24px, 2.5vw, 40px)
+           clamp(20px, 6.4vw, 96px);
+
+  background: url("/assets/images/buzz_new_footer-back.png")
+              center center / cover no-repeat;
+
   color: #f4efeb;
   font-family: var(--font-sora), "Sora", system-ui, sans-serif;
 }

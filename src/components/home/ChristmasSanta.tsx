@@ -11,7 +11,7 @@ export function ChristmasSanta({ items }: { items: number }) {
     <img
       className={styles.santa}
       style={{ "--items": items } as CSSProperties}
-      src="/assets/images/santa_clean_sway.gif"
+      src="/assets/images/santa_circle_sway.gif"
       alt=""
       aria-hidden="true"
       width={619}
