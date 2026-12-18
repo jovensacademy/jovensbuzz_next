@@ -8,6 +8,7 @@ import "@/styles/original/style.css";
 // Contact form dropdowns, success modal and popup — used on every page that shows the enquiry form
 import "@/styles/original/additions.css";
 import { Snowfall } from "@/components/effects/Snowfall";
+import { ChristmasSanta } from "@/components/home/ChristmasSanta";
 import { SocialSidebar } from "@/components/home/SocialSidebar";
 import { siteConfig } from "@/lib/config";
 import { getSiteContent } from "@/lib/api/public";
@@ -63,6 +64,8 @@ export default async function HomeRootLayout({ children }: Readonly<{ children: 
           instagram={SOCIAL_URLS.social_instagram}
           phone={content.contact_phone || null}
         />
+        {/* Under the social bar, which shows a Call button only when a phone number is set */}
+        <ChristmasSanta items={content.contact_phone ? 4 : 3} />
         <Snowfall />
       </body>
     </html>
